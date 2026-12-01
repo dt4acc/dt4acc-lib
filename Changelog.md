@@ -10,6 +10,9 @@
 ## for version 2
 ### for version 2.0
 
+* 2.0.0a1 [FIX] packaging: the source distribution contains the package
+  (`src`); the wheels on PyPI built from it (0.9.0, 2.0.0a0) contained no code
+
 * [FIX] translation object EnergyIndependendtCurveUnitConversion
   forward interpolation (lattice -> device): constructs forward interpolation from dep / indep points 
   now it is the reverse of bwd / inverse
