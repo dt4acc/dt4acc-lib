@@ -3,14 +3,10 @@ from abc import ABCMeta, abstractmethod
 
 class ElementPropertyInterface(metaclass=ABCMeta):
     """
-    Todo:
-        Shall these be acting as filters?
-
-        Update and peek could be passed the object to work on
-
-        shall all these methods be async ?
-        These are typically fast
-        Review after MAX IV poles strips have been implemented
+    Open questions: shall these act as filters? Update and peek could be
+    passed the object to work on. Shall all these methods be async?
+    These are typically fast. Review after MAX IV poles strips have been
+    implemented.
     """
 
     @abstractmethod

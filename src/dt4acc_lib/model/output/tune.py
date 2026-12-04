@@ -30,9 +30,7 @@ class CorrectionStat:
 @dataclass
 class Tune:
     """
-    Todo:
-        merge
-         it with accml.app.tune.model.MeasuredTuneResponseItem?
+    Open question: merge it with accml.app.tune.model.MeasuredTuneResponseItem?
     """
 
     #: horizontal

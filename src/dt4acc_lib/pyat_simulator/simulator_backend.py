@@ -389,10 +389,8 @@ class SimulatorBackend(SimulatorBackendRW):
 
     async def reinit(self):
         """
-
-        Todo:
-            Should it automatically call reset?
-            Most probably yes
+        Open question: should it automatically call reset?
+        (It currently does.)
         """
         self.acc.reinit()
         await self.reset()
@@ -458,9 +456,8 @@ class SimulatorBackend(SimulatorBackendRW):
 
     def get_optics(self):
         """
-        Todo:
-            split it up in explicit functions
-            Review when an other backend is needed
+        Open questions: split it up in explicit functions; review when
+        another backend is needed.
         """
         self._calculate_optics_if_required()
         elem_names = self.get_element_names()

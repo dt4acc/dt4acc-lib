@@ -6,9 +6,8 @@ from .utils import check_multipole_index, update_magnetic_polynom_coefficients
 
 class NormalSkew(Enum):
     """
-    Todo:
-        Find a good name for it
-        check where this is already defined and reuse it
+    Open questions: find a good name for it; check where this is already
+    defined and reuse it.
     """
 
     normal = "normal"
