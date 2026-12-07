@@ -31,13 +31,10 @@ logger = logging.getLogger("dt4acc_lib")
 
 class TranslatorService(TranslatorServiceBase):
     """
-    Todo:
-        review if translation objects should only be instaniated
-        when needed or during startup
-
-        Proper handling of brho!
-
-        Support _repr_html_ of similar for better output on jupyter notebooks
+    Open design questions: review if translation objects should only be
+    instantiated when needed or during startup; proper handling of brho;
+    support a ``_repr_html_`` or similar for better output in jupyter
+    notebooks.
     """
 
     def __init__(self, *, lut: TranslatorLookupTable, brho: float):

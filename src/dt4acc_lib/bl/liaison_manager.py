@@ -16,17 +16,11 @@ logger = logging.getLogger("dt4acc_lib")
 
 class LiaisonManager(LiaisonManagerBase):
     """
-    Todo:
-        consider internally to represent classes of devices with a certain functionallity
-
-        So internally have
-            * classes of devices providing similar properties
-            * this can be used when searching for suggesting alternatives to the
-              user when searching for it
-
-        Logging of internal knowledge? Should that be provided
-
-        Provide _repr_html_ or similar for better output on notebooks
+    Open design questions: represent classes of devices with a certain
+    functionality internally (classes of devices providing similar
+    properties, which can be used to suggest alternatives to the user when
+    searching); logging of internal knowledge; a ``_repr_html_`` or similar
+    for better output in notebooks.
     """
 
     def __init__(

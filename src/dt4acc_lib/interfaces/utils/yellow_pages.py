@@ -8,21 +8,21 @@ from typing import Sequence
 
 
 class YellowPagesBase(metaclass=ABCMeta):
-    """Handling lattice element and the families they belong to
+    """
+    Handling lattice elements and the families they belong to.
 
     Two ways to see it:
-    * family as seen by a lattice:
-      typically some magnets that are split all over the place
-    * family sees as functionality:
-      e.g. a quadrupole can belong to the focusing family
-      and the tune correction quadrupoles
 
-    Imagine for some lattice e.g. some quadrupoles could be
-    identically as they are produced. But they could still
-    belong to different families.
+    - family as seen by a lattice: typically some magnets that are split
+      all over the place
+    - family seen as functionality: e.g. a quadrupole can belong to the
+      focusing family and the tune correction quadrupoles
 
-    Todo:
-        need to define standard family names (as a Enum)
+    Imagine for some lattice e.g. some quadrupoles could be identically
+    as they are produced. But they could still belong to different
+    families.
+
+    Open question: define standard family names (as an Enum).
     """
 
     @abstractmethod
