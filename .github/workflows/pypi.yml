@@ -42,6 +42,7 @@ jobs:
           version=$(python -c "import importlib.metadata as m; print(m.version('dt4acc-lib'))")
           echo "dt4acc-lib $version from PyPI"
           git fetch --depth 1 origin tag "v$version"
+          rm -rf tests
           git checkout "v$version" -- tests
 
       - name: test
