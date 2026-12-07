@@ -47,7 +47,7 @@ include = [
 
 [project.urls]
 Homepage = "https://github.com/dt4acc/dt4acc-lib"
-Documentation = "https://github.com/dt4acc/dt4acc-lib"
+Documentation = "https://dt4acc.github.io/dt4acc/api/lib.html"
 Repository = "https://github.com/dt4acc/dt4acc-lib.git"
 
 [project.optional-dependencies]

@@ -1,4 +1,7 @@
-# Digital twin for particle accelerators: library part (dt4acc-lib) 
+# Digital twin for particle accelerators: library part (dt4acc-lib)
+
+Documentation: the API reference is part of the dt4acc documentation,
+https://dt4acc.github.io/dt4acc/api/lib.html
 
 ## Rings and transfer lines
 
