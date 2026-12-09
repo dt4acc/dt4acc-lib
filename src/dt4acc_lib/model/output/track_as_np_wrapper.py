@@ -15,10 +15,8 @@ from .track import ParticleState
 
 class StateComponentIndex(Enum):
     """
-    Todo:
-        check if it is defined somewhere else
-
-        This definition could be back engine specific
+    Open questions: is this defined somewhere else? This definition could
+    be back engine specific.
     """
     x = 0
     dx = 1

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dt4acc-lib"
-version = "2.0.0-alpha"
+version = "2.0.0a1"
 description = "digital twin for accelerators: library part"
 authors = [
   { name = "Waheedullah Sulaiman Khail" },
@@ -34,13 +34,20 @@ packages = ["src/dt4acc_lib"]
 
 [tool.hatch.build]
 dev-mode-dirs = ["src"]
+
+# the source distribution: PyPI's wheel is built from it (python -m build)
+[tool.hatch.build.targets.sdist]
 include = [
-    "CHANGELOG.md",
+    "src",
+    "tests",
+    "README.md",
+    "LICENSE",
+    "Changelog.md",
 ]
 
 [project.urls]
 Homepage = "https://github.com/dt4acc/dt4acc-lib"
-Documentation = "https://github.com/dt4acc/dt4acc-lib"
+Documentation = "https://dt4acc.github.io/dt4acc/api/lib.html"
 Repository = "https://github.com/dt4acc/dt4acc-lib.git"
 
 [project.optional-dependencies]

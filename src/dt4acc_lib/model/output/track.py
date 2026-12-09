@@ -8,9 +8,8 @@ import numpy as np
 @dataclass
 class ParticleState:
     """
-    Todo:
-        find out if dp/dt are swapped
-        same question: AT still adheres to Tracy standards
+    Open questions: are dp/dt swapped? Does AT still adhere to Tracy
+    standards?
     """
     x: float
     px: float
