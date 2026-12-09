@@ -552,9 +552,10 @@ class SimulatorBackend(SimulatorBackendRW):
 
         The work flow; the computations are in :mod:`dt4acc_lib.bl.beam_survival`,
         the tracking is :meth:`compute_track` (as for the turn by turn data):
-        a particle is lost as pyAT decides it (see ``ParticleLosses``);
-        without apertures in the lattice that is when it leaves the dynamic
-        aperture.
+        a particle is lost as pyAT decides it (see ``ParticleLosses``): where
+        it leaves an aperture of the lattice (for a placeholder see
+        :mod:`dt4acc_lib.pyat_simulator.apertures`); without apertures only
+        where it leaves the dynamic aperture.
 
         Stored if a closed orbit exists and no particle is lost. None for a
         transfer line. Kept until the lattice changes; the tracking holds the

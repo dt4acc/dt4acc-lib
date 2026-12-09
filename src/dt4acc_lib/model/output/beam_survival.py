@@ -9,9 +9,10 @@ class BeamSurvivalSettings:
     """How the beam survival is checked: particles around the closed orbit,
     at the start of the lattice, tracked for ``n_turns``
 
-    Without apertures in the lattice the dynamic aperture decides if a
-    particle is lost; apertures, when added to the lattice, count without
-    a change here.
+    A particle is lost where it leaves an aperture of the lattice (pyAT's
+    ``RApertures`` / ``EApertures``). For a lattice without apertures (yet):
+    :func:`dt4acc_lib.pyat_simulator.apertures.add_placeholder_apertures`;
+    without any, only the dynamic aperture loses particles.
     """
 
     #: turns to track

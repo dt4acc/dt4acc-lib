@@ -99,3 +99,34 @@ def test_survival_start_vectors():
     p0 = survival_start_vectors(co, offsets)
     assert [p.x for p in p0] == pytest.approx([1e-5, 5.1e-4, -4.9e-4, 1e-5, 1e-5])
     assert [p.y for p in p0] == pytest.approx([-1e-6, -1e-6, -1e-6, 9.9e-5, -1.01e-4])
+
+
+def test_placeholder_apertures():
+    from dt4acc_lib.pyat_simulator.apertures import add_placeholder_apertures, has_aperture
+
+    lattice = ring(aperture=[0.03, 0.02])
+    n = add_placeholder_apertures(lattice, 0.035, 0.01)
+    # every element without an aperture gets the placeholder; D0's own aperture is kept
+    assert n == len(lattice) - 1 and all(has_aperture(e) for e in lattice)
+    assert list(lattice[1].EApertures) == [0.03, 0.02] and not hasattr(lattice[1], "RApertures")
+    assert list(lattice[2].RApertures) == [-0.035, 0.035, -0.01, 0.01]
+    # nothing left to add once the lattice has apertures everywhere
+    assert add_placeholder_apertures(lattice, 0.035, 0.01) == 0
+    with pytest.raises(ValueError):
+        add_placeholder_apertures(ring(), 0.0, 0.01)
+
+
+def test_lost_at_a_placeholder_aperture():
+    # the particles at +- n sigma in x hit the placeholder, the closed orbit and those in y do not
+    r, _ = survival(ring(), n_sigma=20.0)
+    assert r.stored
+    from dt4acc_lib.pyat_simulator.apertures import add_placeholder_apertures
+
+    lattice = ring()
+    add_placeholder_apertures(lattice, r.offsets[1][0] / 2, 1.0)
+    r, backend = survival(lattice, n_sigma=20.0)
+    assert not r.stored and r.closed_orbit
+    assert r.lost == [False, True, True, False, False]
+    # kept by reinit: the simulator's copy of the lattice has them
+    asyncio.run(backend.reinit())
+    assert not asyncio.run(backend.read("beam_survival", "stored")).stored
