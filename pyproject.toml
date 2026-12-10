@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dt4acc-lib"
-version = "2.0.0a1"
+version = "2.0.0a2"
 description = "digital twin for accelerators: library part"
 authors = [
   { name = "Waheedullah Sulaiman Khail" },
