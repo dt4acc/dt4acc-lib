@@ -6,7 +6,7 @@ from .properties_proxy import PropertiesProxy
 from ..element_properties.cavity_properties import Frequency, Voltage
 from ..element_properties.geometric_properties import Dx, Dy, Roll
 from ..element_properties.element_property_interface import ElementPropertyInterface
-from ..element_properties.kick import XKick, YKick
+from ..element_properties.kick import XKick, YKick, KickAsDipoleTerm
 from ..element_properties.main_strength import (
     MainStrengthForQuadrupole,
     MainStrengthForSextupole,
@@ -86,7 +86,11 @@ def at_element_properties_lut() -> Dict[str, Sequence[ElementPropertyInterface]]
     all_magnets_properties = multipoles + [XKick(), YKick()] + geometric_properties
     r = {
         at.Dipole.__name__:     [MainStrengthForDipole()] + all_magnets_properties,
-        at.Corrector.__name__:  [XKick(), YKick()],
+        # B1 / A1: the equivalent dipole term of the KickAngle, so that a
+        # Corrector answers to the same properties as a steerer hosted by a
+        # multipole (SOLEIL II: EM-COR/CDR*, EI-COR/C*)
+        at.Corrector.__name__:  [XKick(), YKick(),
+                                 KickAsDipoleTerm("normal"), KickAsDipoleTerm("skew")],
         # Todo: multipole B2 has to be special for quadrupole as it has to modify
         #       K value too
         at.Quadrupole.__name__: [MainStrengthForQuadrupole()] + all_magnets_properties,
