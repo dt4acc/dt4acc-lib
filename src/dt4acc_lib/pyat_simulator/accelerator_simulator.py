@@ -97,8 +97,9 @@ class PyATAcceleratorSimulator(AcceleratorSimulatorInterface):
         kwargs = {} if self.is_ring else dict(twiss_in=self.twiss_in.as_at())
         try:
             x0, ring_pars, elem_data = self.acc.get_optics(at.All, **kwargs)
-        except ValueError as ve:
-            # Assuming that ValueError means that optics calculation failed
+        except (ValueError, at.AtError) as ve:
+            # Assuming that ValueError means that optics calculation failed;
+            # pyAT raises AtError e.g. for an unstable ring
             #
             # log only on info: optics calculation failure is not so uncommon
             logger.info(

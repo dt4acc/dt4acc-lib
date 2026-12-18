@@ -17,3 +17,7 @@
   forward interpolation (lattice -> device): constructs forward interpolation from dep / indep points 
   now it is the reverse of bwd / inverse
 
+* [FIX] simulator backend: an unstable ring (pyAT `AtError`) puts the
+  backend in its error state, as a failed optics calculation does,
+  instead of raising the `AtError` to the reader
+
