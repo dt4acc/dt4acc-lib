@@ -95,19 +95,25 @@ class PyATAcceleratorSimulator(AcceleratorSimulatorInterface):
         assert self.acc is not None, \
             f"{self.__class__.__name__} is not properly initialised"
         kwargs = {} if self.is_ring else dict(twiss_in=self.twiss_in.as_at())
+        # log only on info: optics calculation failure is not so uncommon
         try:
             x0, ring_pars, elem_data = self.acc.get_optics(at.All, **kwargs)
-        except (ValueError, at.AtError) as ve:
-            # Assuming that ValueError means that optics calculation failed;
-            # pyAT raises AtError e.g. for an unstable ring
-            #
-            # log only on info: optics calculation failure is not so uncommon
+        except ValueError as ve:
+            # Assuming that ValueError means that optics calculation failed
             logger.info(
                 f"{self.__class__.__name__}.get_optics_parameters"
                 f" {self.acc} get_optics returned: {ve}"
                 " raising OpticsCalculationError"
             )
             raise OpticsCalculationError("Failed to calculate optics parameters") from ve
+        except at.AtError as ae:
+            # pyAT raises AtError e.g. for an unstable ring
+            logger.info(
+                f"{self.__class__.__name__}.get_optics_parameters"
+                f" {self.acc} pyAT found no optics (e.g. unstable ring): {ae}"
+                " raising OpticsCalculationError"
+            )
+            raise OpticsCalculationError("Failed to calculate optics parameters") from ae
         return x0, ring_pars, elem_data
 
     def get_survey(self) -> Sequence[SurveyDataForElement]:
