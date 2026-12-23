@@ -5,8 +5,10 @@ accelerator_simulator.py
 PyATAcceleratorSimulator — replaces the old element_proxies-based version.
 
 Uses ElementProxyFactory (new property proxy architecture) for all standard
-AT element classes. Compound element IDs (e.g. "CQLN:<host_uuid>") are still
-resolved via ADDON_PROXY_REGISTRY for correctors living on a host element.
+AT element classes. An element ID is looked up as it is: the element's UUID,
+else its FamName; no prefix is stripped. A corrector living on a host element
+(e.g. a quadrupole corrector on an octupole) is addressed by the host's ID and
+the property it writes (e.g. B2 / A2): the application maps it.
 """
 import logging
 from typing import Optional, Sequence
