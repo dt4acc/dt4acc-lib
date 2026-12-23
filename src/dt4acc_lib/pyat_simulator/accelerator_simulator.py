@@ -17,6 +17,7 @@ import numpy as np
 
 from dt4acc_lib.interfaces.simulator.accelerator_simulator import AcceleratorSimulatorInterface, OpticsCalculationError
 from dt4acc_lib.interfaces.simulator.element import ElementInterface
+from dt4acc_lib.pyat_simulator.apertures import raise_if_lost_at_aperture
 from dt4acc_lib.pyat_simulator.proxies.proxy_factory import ElementProxyFactory
 from dt4acc_lib.pyat_simulator.pyat_lock import PYAT_LOCK
 
@@ -251,7 +252,9 @@ def calculate_optics(lattice, *, twiss_in=None, orbit=None):
     run it (:class:`~concurrent.futures.ProcessPoolExecutor`).
 
     Raises:
-        OpticsCalculationError: pyAT failed (e.g. unstable ring)
+        OpticsCalculationError: pyAT failed (e.g. unstable ring); a ring
+            whose closed orbit runs through an aperture: ClosedOrbitOutsideAperture,
+            naming the element (see :mod:`dt4acc_lib.pyat_simulator.apertures`)
     """
     kwargs = {} if twiss_in is None else dict(twiss_in=twiss_in)
     if orbit is not None and twiss_in is None:
@@ -262,6 +265,9 @@ def calculate_optics(lattice, *, twiss_in=None, orbit=None):
     except (ValueError, at.AtError, np.linalg.LinAlgError) as ve:
         # optics calculation failure is not so uncommon: log only on info
         logger.info("calculate_optics: get_optics failed: %s, raising OpticsCalculationError", ve)
+        if twiss_in is None:
+            # a ring: where its closed orbit runs through the wall, if it does
+            raise_if_lost_at_aperture(lattice, ve)
         raise OpticsCalculationError("Failed to calculate optics parameters") from ve
 
 
@@ -284,7 +290,9 @@ def calculate_orbit(lattice, guess=None):
     finds no orbit from there, it searches again from the default start.
 
     Raises:
-        OpticsCalculationError: no closed orbit, or an unstable ring
+        OpticsCalculationError: no closed orbit, or an unstable ring; a
+            closed orbit through an aperture: ClosedOrbitOutsideAperture,
+            naming the element (see :mod:`dt4acc_lib.pyat_simulator.apertures`)
     """
     refpts = np.arange(len(lattice) + 1)
     try:
@@ -308,9 +316,12 @@ def calculate_orbit(lattice, guess=None):
                 "Unstable ring: maximum one-turn eigenvalue modulus "
                 f"is {max_eigenvalue:.9g}"
             )
-    except OpticsCalculationError:
+    except OpticsCalculationError as exc:
+        # where the closed orbit runs through the wall, if it does
+        raise_if_lost_at_aperture(lattice, exc)
         raise
     except (at.AtError, ValueError, np.linalg.LinAlgError) as exc:
+        raise_if_lost_at_aperture(lattice, exc)
         raise OpticsCalculationError("Failed to calculate closed orbit stability") from exc
     return orbit
 
